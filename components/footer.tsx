@@ -42,7 +42,15 @@ export default function Footer() {
           <div className="border-t border-gray-800 pt-8">
             <p className="text-gray-400 flex items-center justify-center gap-2">
               Desenvolvido com <Heart className="text-red-500" size={16} /> e{" "}
-              <Code className="text-blue-500" size={16} /> por Paula Vieira
+              <Code className="text-blue-500" size={16} /> por{" "}
+              <a
+                href="https://wa.me/5531988209082?text=Ol%C3%A1%2C%20vi%20seu%20portifolio%20e%20gostaria%20de%20contratar%20seus%20servi%C3%A7os"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-purple-400 hover:text-purple-600 transition-colors duration-200 underline"
+              >
+                Paula Vieira
+              </a>
             </p>
             <p className="text-gray-500 text-sm mt-2">
               © {new Date().getFullYear()} Paula Beatriz Rodrigues Vieira. Todos

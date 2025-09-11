@@ -6,10 +6,25 @@ import { Badge } from "@/components/ui/badge";
 export default function Projects() {
   const projects = [
     {
+      title: "Beauty Salon Booking",
+      description:
+        "Aplicação web para agendamento de serviços em salão de beleza, com login, cadastro e gerenciamento de horários. Autenticação e banco de dados via Supabase.",
+      image: "/salao-icon.png?height=300&width=500",
+      technologies: ["TypeScript", "React", "Supabase", "CSS"],
+      githubUrl: "https://github.com/Bear-vieira/salao-agenda-web",
+      liveUrl: "#",
+      date: "Set 2025",
+      featured: true,
+      customStyle: {
+        marginTop: "40px",
+        marginLeft: "40px"
+      },
+    },
+    {
       title: "Level-UP",
       description:
         "Aplicação moderna desenvolvida em TypeScript, focada em gamificação e desenvolvimento pessoal. Projeto mais recente demonstrando evolução técnica.",
-      image: "/level-up.png?height=300&width=500",
+      image: "/level-up.png?height=300&width=500&top=20",
       technologies: ["TypeScript", "React", "Node.js", "API REST"],
       githubUrl: "https://github.com/Paula-Bia/Level-UP",
       liveUrl: "#",
@@ -25,7 +40,6 @@ export default function Projects() {
       githubUrl: "https://github.com/Bear-vieira/Trabalho_BackEnd",
       liveUrl: "#",
       date: "Out 2022",
-      featured: true,
     },
     {
       title: "Pokédex Mobile",
@@ -48,16 +62,6 @@ export default function Projects() {
       date: "Mai 2022",
     },
     {
-      title: "Rethink Academy",
-      description:
-        "Website institucional desenvolvido com foco em design responsivo e experiência do usuário, utilizando HTML5 e CSS3 moderno.",
-      image: "/academy.png?height=300&width=500",
-      technologies: ["HTML5", "CSS3", "JavaScript", "Design Responsivo"],
-      githubUrl: "https://github.com/Paula-Bia/Rethink-Academy",
-      liveUrl: "#",
-      date: "Dez 2021",
-    },
-    {
       title: "Projetos Android Studio",
       description:
         "Coleção de aplicativos Android desenvolvidos durante o aprendizado de desenvolvimento mobile, incluindo diferentes funcionalidades e padrões.",
@@ -67,7 +71,19 @@ export default function Projects() {
       liveUrl: "#",
       date: "Mai 2022",
     },
+    {
+      title: "Rethink Academy",
+      description:
+        "Website institucional desenvolvido com foco em design responsivo e experiência do usuário, utilizando HTML5 e CSS3 moderno.",
+      image: "/academy.png?height=300&width=500",
+      technologies: ["HTML5", "CSS3", "JavaScript", "Design Responsivo"],
+      githubUrl: "https://github.com/Paula-Bia/Rethink-Academy",
+      liveUrl: "#",
+      date: "Dez 2021",
+    },
+
   ];
+
 
   return (
     <section id="projetos" className="py-20 bg-white">
@@ -83,19 +99,20 @@ export default function Projects() {
           <div className="grid gap-8">
             {projects.map((project, index) => (
               <Card
+
                 key={index}
-                className={`overflow-hidden hover:shadow-xl transition-all duration-300 ${
-                  project.featured
-                    ? "border-2 border-purple-200 bg-gradient-to-r from-purple-50 to-blue-50"
-                    : ""
-                }`}
+                className={`overflow-hidden hover:shadow-xl transition-all duration-300 ${project.featured
+                  ? "border-2 border-purple-200 bg-gradient-to-r from-purple-50 to-blue-50"
+                  : ""
+                  }`}
               >
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="relative">
                     <img
+                      style={project.customStyle}
                       src={project.image || "/placeholder.svg"}
                       alt={project.title}
-                      className="w-full h-64 md:h-full object-cover"
+                      className="max-h-64 md:max-h-80 w-auto object-contain"
                     />
                     {project.featured && (
                       <Badge className="absolute top-4 left-4 bg-purple-600">
@@ -110,7 +127,7 @@ export default function Projects() {
                         <CardTitle className="text-2xl font-semibold text-gray-900">
                           {project.title}
                         </CardTitle>
-                        <div className="flex items-center gap-2 text-gray-500">
+                        <div className="flex items-center gap-2 text-gray-500 whitespace-nowrap">
                           <Calendar size={16} />
                           <span className="text-sm">{project.date}</span>
                         </div>
